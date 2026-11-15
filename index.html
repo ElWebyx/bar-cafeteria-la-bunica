@@ -917,6 +917,75 @@ p { margin: 0; text-wrap: pretty; }
   .revela, .portada__entrada { opacity: 1; transform: none; }
   .portada h1 .linea span { transform: none; }
 }
+
+/* ================= Ajustes finos para móvil ================= */
+.barra-movil { display: none; }
+@media (max-width: 960px) {
+  .barra-movil {
+    position: fixed; left: .6rem; right: .6rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); z-index: 140;
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: .3rem; padding: .35rem;
+    border-radius: 20px; background: rgba(36,22,15,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 18px 40px -16px rgba(36,22,15,.8), inset 0 0 0 1px rgba(181,162,117,.25);
+    transform: translateY(calc(100% + 1.5rem)); transition: transform .5s var(--ease);
+  }
+  .barra-movil.visible { transform: none; }
+  .menu-abierto .barra-movil { transform: translateY(calc(100% + 1.5rem)); }
+  .barra-movil a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 3.2rem; border-radius: 15px; color: var(--crema); font-size: .74rem; font-weight: 600; text-decoration: none; line-height: 1.1; text-align: center; -webkit-tap-highlight-color: transparent; }
+  .barra-movil a:active { background: rgba(247,241,230,.1); }
+  .barra-movil svg { width: 1.25rem; height: 1.25rem; }
+  .barra-movil .barra-movil__llamar { background: var(--oro); color: var(--cafe-hondo); }
+  .taza-arriba { display: none; }
+  .pie { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .mapa-botones > * { flex: 1 1 0; min-width: 0; padding-inline: .5rem; }
+  .mapa-botones .mapa-cargar { left: 0; right: 0; }
+}
+@media (max-width: 560px) {
+  /* Portada: que los botones se vean sin hacer scroll */
+  .circulo { width: min(66%, 17rem); }
+  .portada { padding-top: 5.6rem; }
+  /* Menos granos decorativos fuera de la portada: no tapan textos */
+  section:not(.portada) > .granos { display: none; }
+  /* Pestañas de la carta y filtros: una sola fila deslizable */
+  .pestanas, .filtros-galeria {
+    flex-wrap: nowrap; justify-content: flex-start; width: auto; max-width: none; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2.2rem), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - 2.2rem), transparent);
+  }
+  .pestanas::-webkit-scrollbar, .filtros-galeria::-webkit-scrollbar { display: none; }
+  .pestanas { border-radius: 0; background: none; padding-block: .3rem; }
+  .pestana { flex: none; white-space: nowrap; background: var(--latte-claro); }
+  .pestana[aria-selected='true'] { background: transparent; }
+  .filtros-galeria button { flex: none; white-space: nowrap; }
+  .carta__visual { width: min(56%, 14rem); margin-bottom: 2.2rem; }
+  .carta__visual .etiqueta-mano { font-size: 1.5rem; }
+  /* Momentos del día: 2 columnas compactas */
+  .momentos { grid-template-columns: repeat(2, 1fr); column-gap: .9rem; row-gap: 2rem; }
+  .momento__foto { width: 88%; margin-bottom: 1rem; }
+  .momento h3 { font-size: 1.12rem; }
+  .momento p { font-size: .86rem; }
+  .momento { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; justify-items: center; align-content: start; }
+  .momento__cuando { align-self: center; font-size: .74rem; padding: .25rem .65rem; line-height: 1.25; }
+  /* Sellos (valoración, perros, precio): fila con el disco a la izquierda */
+  .sellos { gap: 1.6rem; }
+  .sello-dato { grid-template-columns: 7.6rem 1fr; justify-items: start; align-items: center; column-gap: 1.2rem; text-align: left; }
+  .sello-dato__disco { width: 7.6rem; grid-row: span 2; }
+  .sello-dato__disco b { font-size: 1.7rem; }
+  .sello-dato__disco svg { width: 2.2rem; height: 2.2rem; }
+  .sello-dato__disco small { font-size: .66rem; margin-top: .2rem; }
+  .sello-dato__disco .estrellas svg { width: .8rem; height: .8rem; }
+  .sello-dato__disco .estrellas { gap: 1px; margin-top: .15rem; }
+  .sello-dato h3 { margin-top: 0; align-self: end; font-size: 1.15rem; }
+  .sello-dato p { align-self: start; font-size: .88rem; }
+  /* Pie */
+  .pie__marca p { font-size: 1.65rem; }
+}
+@media (max-width: 360px) {
+  .marca__nombre { white-space: nowrap; font-size: 1.1rem; }
+  .marca { gap: .5rem; }
+  .pie__fila nav a, .pie__fila > div a { display: inline-block; padding-block: .45rem; }
+}
 </style>
 </head>
 
@@ -966,6 +1035,7 @@ p { margin: 0; text-wrap: pretty; }
   <symbol id="i-perro" viewBox="0 0 24 24"><path d="M5 8l2-4 3 3h4l3-3 2 4v5c0 4-3 7-7 7s-7-3-7-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9.5" cy="11.5" r="1" fill="currentColor"/><circle cx="14.5" cy="11.5" r="1" fill="currentColor"/><path d="M11 15h2l-1 1.2z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></symbol>
   <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-idioma" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-carta" viewBox="0 0 24 24"><path d="M6 3h10l3 3v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9h7M9 13h7M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
 </svg>
 
@@ -1421,6 +1491,13 @@ p { margin: 0; text-wrap: pretty; }
   <button class="visor__btn" id="visor-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
 
+<!-- Barra de acciones fija en móvil -->
+<nav class="barra-movil" id="barra-movil" aria-label="Accesos rápidos">
+  <a href="#carta"><svg aria-hidden="true"><use href="#i-carta" /></svg><span>Carta</span></a>
+  <a class="barra-movil__llamar" href="tel:+34611712400"><svg aria-hidden="true"><use href="#i-tel" /></svg><span>Llamar</span></a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bar%20Cafeter%C3%ADa%20La%20Bunica&amp;destination_place_id=ChIJa7gO1SD1QAwR8W5CXLC2ybA" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-pin" /></svg><span>Cómo llegar</span></a>
+</nav>
+
 <!-- Taza que se llena con el scroll: vuelve arriba -->
 <button class="taza-arriba" id="taza-arriba" aria-label="Volver arriba">
   <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -1794,6 +1871,7 @@ function moverMarcador() {
   const b = $$('.pestana')[actual];
   marcador.style.width = b.offsetWidth + 'px'; marcador.style.height = b.offsetHeight + 'px';
   marcador.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+  if (pestanas.scrollWidth > pestanas.clientWidth) pestanas.scrollTo({ left: b.offsetLeft - (pestanas.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
 }
 function elegir(i, animar) {
   actual = i; const c = CARTA[i];
@@ -1928,6 +2006,7 @@ if (cintas && !reducido) {
 }
 
 // ---- Progreso de lectura: barra fina y taza que se llena ----
+const barraMovil = $('#barra-movil');
 const taza = $('#taza-arriba'), cafe = $('#taza-cafe'), barra = $('#progreso');
 function progreso() {
   const max = document.documentElement.scrollHeight - innerHeight;
@@ -1936,6 +2015,7 @@ function progreso() {
   const h = 24 * p;
   cafe.setAttribute('y', (41 - h).toFixed(2)); cafe.setAttribute('height', h.toFixed(2));
   taza.classList.toggle('visible', scrollY > innerHeight * .8);
+  barraMovil.classList.toggle('visible', scrollY > innerHeight * .6);
   taza.classList.toggle('llena', p > .97);
 }
 addEventListener('scroll', progreso, { passive: true }); progreso();
